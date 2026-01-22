@@ -1,0 +1,14 @@
+servers:
+  - name: web-1
+    host: 0.0.0.0
+    user: admin
+    ssh_key: "/home/admin/.ssh/id_rsa"
+    sudo_password: "password123"
+    services: [ngnix, apache2]
+
+  - name: db-1
+    host: 0.0.0.0
+    user: admin
+    ssh_key: "/home/admin/.ssh/id_rsa"
+    sudo_password: "password123"
+    services: [mysql, sqlite3]

@@ -1,0 +1,17 @@
+[Unit]
+Description=Linux Monitoring Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=monitor
+Group=monitor
+WorkingDirectory=/opt/linux-monitor
+ExecStart=/usr/bin/python3 /opt/linux-monitor/main.py
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

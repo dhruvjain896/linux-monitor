@@ -1,0 +1,22 @@
+thresholds:
+  cpu: 80
+  memory: 85
+  disk: 90
+
+disk_cleanup:
+  enabled: true
+  paths:
+    - /var/log
+    - /tmp
+  max_log_age_days: 7
+
+memory_cleanup:
+  enabled: true
+
+cpu_cleanup:
+  enabled: true
+
+alerts:
+  slack:
+    enabled: false
+    webhook: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
